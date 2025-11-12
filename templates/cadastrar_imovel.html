@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Cadastrar Imóvel{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title mb-0">Cadastrar Novo Imóvel</h2>
+            </div>
+            <div class="card-body">
+                <form method="POST" accept-charset="utf-8">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="titulo" class="form-label">Título *</label>
+                            <input type="text" class="form-control" id="titulo" name="titulo" required 
+                                   placeholder="Ex: Apartamento Centro">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="tipo" class="form-label">Tipo *</label>
+                            <select class="form-select" id="tipo" name="tipo" required>
+                                <option value="">Selecione...</option>
+                                <option value="casa">Casa</option>
+                                <option value="apartamento">Apartamento</option>
+                                <option value="comercial">Comercial</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="descricao" class="form-label">Descrição *</label>
+                        <textarea class="form-control" id="descricao" name="descricao" rows="3" required
+                                  placeholder="Descreva o imóvel..."></textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="endereco" class="form-label">Endereço *</label>
+                            <input type="text" class="form-control" id="endereco" name="endereco" required
+                                   placeholder="Ex: Rua Principal, 123">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="cidade" class="form-label">Cidade *</label>
+                            <input type="text" class="form-control" id="cidade" name="cidade" required
+                                   placeholder="Ex: São Paulo">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="bairro" class="form-label">Bairro *</label>
+                            <input type="text" class="form-control" id="bairro" name="bairro" required
+                                   placeholder="Ex: Centro">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <label for="quartos" class="form-label">Quartos *</label>
+                            <input type="number" class="form-control" id="quartos" name="quartos" min="0" required value="0">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="banheiros" class="form-label">Banheiros *</label>
+                            <input type="number" class="form-control" id="banheiros" name="banheiros" min="0" required value="0">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="vagas_garagem" class="form-label">Vagas Garagem</label>
+                            <input type="number" class="form-control" id="vagas_garagem" name="vagas_garagem" min="0" value="0">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="area_total" class="form-label">Área Total (m²) *</label>
+                            <input type="number" step="0.01" class="form-control" id="area_total" name="area_total" required value="0">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="area_util" class="form-label">Área Útil (m²) *</label>
+                            <input type="number" step="0.01" class="form-control" id="area_util" name="area_util" required value="0">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="valor_aluguel" class="form-label">Valor Aluguel (R$) *</label>
+                            <input type="number" step="0.01" class="form-control" id="valor_aluguel" name="valor_aluguel" required value="0">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="condominio" class="form-label">Condomínio (R$)</label>
+                            <input type="number" step="0.01" class="form-control" id="condominio" name="condominio" value="0">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="iptu" class="form-label">IPTU (R$)</label>
+                            <input type="number" step="0.01" class="form-control" id="iptu" name="iptu" value="0">
+                        </div>
+                    </div>
+
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="disponivel" name="disponivel" checked>
+                        <label class="form-check-label" for="disponivel">Disponível para aluguel</label>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('listar_imoveis') }}" class="btn btn-secondary me-md-2">Cancelar</a>
+                        <button type="submit" class="btn btn-primary">Cadastrar Imóvel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

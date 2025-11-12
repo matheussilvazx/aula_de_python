@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero-section bg-light py-5 mb-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold text-primary">Encontre o imóvel perfeito para alugar</h1>
+                <p class="lead">Explore nossa seleção de casas, apartamentos e imóveis comerciais disponíveis para aluguel.</p>
+                <a href="{{ url_for('listar_imoveis') }}" class="btn btn-primary btn-lg">Ver Imóveis</a>
+                <a href="{{ url_for('cadastrar_imovel') }}" class="btn btn-outline-primary btn-lg">Cadastrar Imóvel</a>
+            </div>
+            <div class="col-lg-6">
+                <img src="https://via.placeholder.com/600x400" alt="Imóveis" class="img-fluid rounded">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <h3 class="card-title">Busca Avançada</h3>
+                    <p class="card-text">Encontre imóveis por cidade, tipo, número de quartos e valor.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <h3 class="card-title">Cadastro Simples</h3>
+                    <p class="card-text">Cadastre seus imóveis de forma rápida e fácil.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <h3 class="card-title">Gestão Completa</h3>
+                    <p class="card-text">Gerencie todos os seus imóveis em um só lugar.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

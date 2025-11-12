@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Imóveis Disponíveis{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Imóveis para Aluguel</h1>
+    <a href="{{ url_for('cadastrar_imovel') }}" class="btn btn-primary">Cadastrar Novo Imóvel</a>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="GET" class="row g-3">
+            <div class="col-md-4">
+                <label for="cidade" class="form-label">Cidade</label>
+                <input type="text" class="form-control" id="cidade" name="cidade" value="{{ request.args.get('cidade', '') }}">
+            </div>
+            <div class="col-md-3">
+                <label for="tipo" class="form-label">Tipo</label>
+                <select class="form-select" id="tipo" name="tipo">
+                    <option value="">Todos</option>
+                    <option value="casa" {% if request.args.get('tipo') == 'casa' %}selected{% endif %}>Casa</option>
+                    <option value="apartamento" {% if request.args.get('tipo') == 'apartamento' %}selected{% endif %}>Apartamento</option>
+                    <option value="comercial" {% if request.args.get('tipo') == 'comercial' %}selected{% endif %}>Comercial</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label for="valor_max" class="form-label">Valor Máximo (R$)</label>
+                <input type="number" class="form-control" id="valor_max" name="valor_max" value="{{ request.args.get('valor_max', '') }}">
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100">Filtrar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="row">
+    {% for imovel in imoveis %}
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card h-100">
+            <img src="https://via.placeholder.com/300x200" class="card-img-top" alt="{{ imovel.titulo }}">
+            <div class="card-body">
+                <h5 class="card-title">{{ imovel.titulo }}</h5>
+                <p class="card-text text-muted">{{ imovel.cidade }} - {{ imovel.bairro }}</p>
+                <p class="card-text">{{ imovel.descricao[:100] }}...</p>
+                <div class="mb-2">
+                    <small class="text-muted">
+                        <i class="fas fa-bed"></i> {{ imovel.quartos }} quartos • 
+                        <i class="fas fa-bath"></i> {{ imovel.banheiros }} banheiros • 
+                        {{ imovel.area_util }}m²
+                    </small>
+                </div>
+                <h4 class="text-primary">R$ {{ "%.2f"|format(imovel.valor_aluguel) }}</h4>
+            </div>
+            <div class="card-footer bg-transparent">
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('visualizar_imovel', id=imovel.id) }}" class="btn btn-outline-primary">Ver Detalhes</a>
+                    <a href="{{ url_for('editar_imovel', id=imovel.id) }}" class="btn btn-outline-secondary">Editar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12">
+        <div class="alert alert-info text-center">
+            Nenhum imóvel encontrado com os filtros selecionados.
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
